@@ -1,0 +1,22 @@
+eck-elasticsearch:
+  fullnameOverride: elasticsearch
+  enabled: true
+eck-kibana:
+  fullnameOverride: kibana
+  enabled: true
+  elasticsearchRef:
+    name: elasticsearch
+  config:
+    server:
+      publicBaseUrl: https://kibana-172.18.200.200.nip.io
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+      nginx.ingress.kubernetes.io/enable-modsecurity: "false"
+    pathType: Prefix
+    hosts:
+    - host: kibana-172.18.200.200.nip.io
+    tls:
+      enabled: true
